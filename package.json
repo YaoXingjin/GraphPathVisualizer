@@ -1,0 +1,19 @@
+{
+  "name": "graph-path-visualizer",
+  "version": "1.0.0",
+  "description": "BFS, Dijkstra and A* weighted-grid pathfinding visualizer for a DSA course project.",
+  "main": "index.html",
+  "scripts": {
+    "test": "node --test tests/algorithms.test.js",
+    "serve": "python -m http.server 8000"
+  },
+  "keywords": [
+    "pathfinding",
+    "visualization",
+    "bfs",
+    "dijkstra",
+    "astar"
+  ],
+  "author": "",
+  "license": "MIT"
+}

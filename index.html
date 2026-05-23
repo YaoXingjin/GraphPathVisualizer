@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GraphPathVisualizer</title>
+    <link rel="stylesheet" href="src/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-label="路径搜索可视化工作区">
+        <header class="topbar">
+          <div>
+            <h1>GraphPathVisualizer</h1>
+            <p>BFS / Dijkstra / A* 带权地图路径搜索可视化器</p>
+          </div>
+          <div class="status-pill" id="run-status">准备就绪</div>
+        </header>
+
+        <div class="board-panel">
+          <div class="grid" id="grid" aria-label="带权网格地图"></div>
+        </div>
+        <div class="tips-strip" aria-live="polite">
+          <span class="tips-label">Tip</span>
+          <span class="tips-text" id="tips-text">BFS 按步数扩展，Dijkstra 按总代价扩展，A* 会加入到终点的估计距离。</span>
+        </div>
+      </section>
+
+      <aside class="control-panel" aria-label="控制面板">
+        <section class="panel-section">
+          <h2>绘制</h2>
+          <div class="tool-grid" role="radiogroup" aria-label="选择绘制工具">
+            <label class="tool-option">
+              <input type="radio" name="tool" value="plain" checked>
+              <span class="swatch plain"></span>
+              普通 1
+            </label>
+            <label class="tool-option">
+              <input type="radio" name="tool" value="grass">
+              <span class="swatch grass"></span>
+              草地 2
+            </label>
+            <label class="tool-option">
+              <input type="radio" name="tool" value="mud">
+              <span class="swatch mud"></span>
+              泥地 5
+            </label>
+            <label class="tool-option">
+              <input type="radio" name="tool" value="water">
+              <span class="swatch water"></span>
+              水域 10
+            </label>
+            <label class="tool-option">
+              <input type="radio" name="tool" value="wall">
+              <span class="swatch wall"></span>
+              障碍
+            </label>
+            <label class="tool-option">
+              <input type="radio" name="tool" value="start">
+              <span class="swatch start"></span>
+              起点
+            </label>
+            <label class="tool-option">
+              <input type="radio" name="tool" value="end">
+              <span class="swatch end"></span>
+              终点
+            </label>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <h2>控制</h2>
+          <div class="button-grid">
+            <button id="start-button" type="button">开始搜索</button>
+            <button id="stop-button" type="button" disabled>中断</button>
+            <button id="clear-button" type="button">清空路径</button>
+            <button id="random-button" type="button">随机地图</button>
+            <button id="reset-button" type="button">重置地图</button>
+          </div>
+          <label class="speed-control" for="speed-range">
+            动画速度
+            <input id="speed-range" type="range" min="0" max="100" step="0.01" value="72.60">
+          </label>
+        </section>
+
+        <section class="panel-section">
+          <h2>算法</h2>
+          <div class="segmented" role="radiogroup" aria-label="选择算法">
+            <label>
+              <input type="radio" name="algorithm" value="bfs" checked>
+              <span>BFS</span>
+            </label>
+            <label>
+              <input type="radio" name="algorithm" value="dijkstra">
+              <span>Dijkstra</span>
+            </label>
+            <label>
+              <input type="radio" name="algorithm" value="astar">
+              <span>A*</span>
+            </label>
+          </div>
+        </section>
+
+        <section class="panel-section stats">
+          <h2>统计</h2>
+          <dl>
+            <div>
+              <dt>算法</dt>
+              <dd id="stat-algorithm">BFS</dd>
+            </div>
+            <div>
+              <dt>结果</dt>
+              <dd id="stat-found">未运行</dd>
+            </div>
+            <div>
+              <dt>访问节点</dt>
+              <dd id="stat-visited">0</dd>
+            </div>
+            <div>
+              <dt>路径步数</dt>
+              <dd id="stat-steps">0</dd>
+            </div>
+            <div>
+              <dt>总代价</dt>
+              <dd id="stat-cost">0</dd>
+            </div>
+            <div>
+              <dt>运行时间</dt>
+              <dd id="stat-time">0 ms</dd>
+            </div>
+          </dl>
+        </section>
+      </aside>
+    </main>
+
+    <script src="src/priority_queue.js"></script>
+    <script src="src/grid.js"></script>
+    <script src="src/algorithms.js"></script>
+    <script src="src/visualizer.js"></script>
+    <script src="src/app.js"></script>
+  </body>
+</html>
